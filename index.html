@@ -49,6 +49,44 @@ select.compact{padding:8px;border:1px solid var(--line);border-radius:8px;backgr
 .onboard h1{font-size:34px}.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choice{border:1.5px solid var(--line);border-radius:10px;background:white;padding:13px;text-align:left;font-size:13px}.choice.selected{background:var(--ink);color:white}
 .setup-screen{display:none;text-align:center;padding-top:12vh}.setup-screen.show{display:block}.setup-art{width:min(78vw,360px);margin:28px auto}.setup-message{font-size:18px;font-weight:850;min-height:32px}
 dialog{border:1.5px solid var(--line);border-radius:16px;width:min(560px,calc(100% - 24px));padding:20px}dialog::backdrop{background:#0008}
+/* transitions & animations */
+button,.choice,.tab,.sound,.nav-item,.icon-btn{transition:background-color .25s,color .25s,border-color .25s,transform .18s,box-shadow .18s}
+button:active{transform:scale(.97)}
+.choice:hover,.tab:hover,.sound:hover{transform:translateY(-1px)}
+.choice.selected{box-shadow:3px 3px 0 rgba(0,0,0,.25)}
+.nav-item b{transition:transform .25s}
+.nav-item.active b{transform:translateY(-2px) scale(1.12)}
+.view.active{animation:viewIn .45s cubic-bezier(.22,.9,.3,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.view.active .panel,.view.active .future-map{animation:panelIn .55s cubic-bezier(.22,.9,.3,1) both}
+.view.active .panel:nth-of-type(2){animation-delay:.06s}
+.view.active .panel:nth-of-type(3){animation-delay:.12s}
+.view.active .panel:nth-of-type(4){animation-delay:.18s}
+@keyframes panelIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.bar>i{transform-origin:left;animation:barGrow .8s cubic-bezier(.22,.9,.3,1) both}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.steps i{transition:background-color .4s}
+.onboard.show{animation:fadeIn .4s ease both}
+#onboardBody.page-in,#onboardTitle.page-in{animation:pageIn .4s cubic-bezier(.22,.9,.3,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.setup-screen.show{animation:fadeIn .5s ease both}
+.peep{user-select:none;-webkit-user-drag:none}
+.peep-bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.setup-art{width:min(64vw,250px);margin:18px auto;display:block}
+.onboard-peep{height:150px;display:block;margin:6px 0 2px}
+.home-hero{display:flex;align-items:flex-end;gap:10px}
+.home-hero h1{flex:1}
+.home-peep{height:118px;flex:none}
+.road-dash{animation:dashMove 1.6s linear infinite}
+@keyframes dashMove{to{stroke-dashoffset:-40}}
+dialog[open]{animation:dialogIn .32s cubic-bezier(.22,.9,.3,1) both}
+dialog::backdrop{animation:fadeIn .3s ease both}
+@keyframes dialogIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.ring{transition:background .5s linear}
+.item{animation:panelIn .45s ease both}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:680px){.grid{grid-template-columns:1fr}.app{padding-left:13px;padding-right:13px}.panel{padding:15px}.two{grid-template-columns:1fr 1fr}.balance{font-size:39px}.sound-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -57,7 +95,7 @@ dialog{border:1.5px solid var(--line);border-radius:16px;width:min(560px,calc(10
 <header><div class="brand">FUTURE <span>ME.</span></div><div class="top-actions"><span class="small muted" id="todayLabel"></span><button class="icon-btn" onclick="showView('settings')" aria-label="設定">⚙</button></div></header>
 <main>
 <section class="view active" id="home">
-<div class="eyebrow">A LITTLE CLOSER, EVERY DAY</div><h1 id="helloTitle">未来の自分に、<br>今日を積み重ねる。</h1>
+<div class="home-hero"><div style="flex:1"><div class="eyebrow">A LITTLE CLOSER, EVERY DAY</div><h1 id="helloTitle">未来の自分に、<br>今日を積み重ねる。</h1></div><img class="peep peep-bob home-peep" src="peeps/peep-point.svg" alt="未来を指さすOpen Peepsのイラスト"></div>
 <div class="grid">
 <div class="panel"><div class="eyebrow">STUDY TIME · THIS WEEK</div><div class="balance" id="weekStudy">0h 00m</div><div class="subrow small"><span class="muted">今週の勉強時間</span><span class="tag" id="weekChange">—</span></div><div class="rule"></div><div class="subrow"><span class="muted small">勉強した日</span><strong id="studyDays">0日</strong></div></div>
 <div class="panel"><div class="eyebrow">YOUR GOAL</div><div class="stat" id="goalSchool">志望校未設定</div><p class="small muted" id="goalSub">目標を設定して、未来への道を描こう。</p><button class="secondary" style="width:100%" onclick="showView('future')">未来を見る →</button></div>
@@ -70,25 +108,25 @@ dialog{border:1.5px solid var(--line);border-radius:16px;width:min(560px,calc(10
 <div class="eyebrow">FOCUS MODE</div><h1>目の前の一問に、集中。</h1>
 <div class="panel">
 <div class="subrow"><div><h2>学習セッション</h2><div class="small muted">教材と科目を選んでスタート</div></div><span class="tag" id="timerState">READY</span></div>
-<div class="two"><div class="field"><label>科目</label><select id="timerSubject"><option>数学</option><option>英語</option><option>国語</option><option>物理</option><option>化学</option><option>生物</option><option>地理・歴史</option><option>情報</option><option>その他</option></select></div><div class="field"><label>教材</label><select id="timerMaterial"><option value="">教材を選択</option></select></div></div>
-<div class="tabs"><button class="tab active" data-mode="timer" onclick="setMode('timer')">タイマー</button><button class="tab" data-mode="stopwatch" onclick="setMode('stopwatch')">ストップウォッチ</button><button class="tab" data-mode="pomodoro" onclick="setMode('pomodoro')">ポモドーロ</button></div>
+<div class="two"><div class="field"><label>科目</label><select id="timerSubject"><option value="数学">📐 数学</option><option value="英語">🔤 英語</option><option value="国語">📖 国語</option><option value="物理">⚛️ 物理</option><option value="化学">🧪 化学</option><option value="生物">🧬 生物</option><option value="地理・歴史">🌏 地理・歴史</option><option value="情報">💻 情報</option><option value="その他">✨ その他</option></select></div><div class="field"><label>教材</label><select id="timerMaterial"><option value="">📚 教材を選択</option></select></div></div>
+<div class="tabs"><button class="tab active" data-mode="timer" onclick="setMode('timer')">⏱️ タイマー</button><button class="tab" data-mode="stopwatch" onclick="setMode('stopwatch')">⏳ ストップウォッチ</button><button class="tab" data-mode="pomodoro" onclick="setMode('pomodoro')">🍅 ポモドーロ</button></div>
 <div class="timer-box"><div class="ring" id="timerRing"><div class="ring-content"><div class="mode-label" id="modeLabel">FOCUS TIMER</div><div class="time-readout" id="timeReadout">25:00</div><div class="small muted" id="timerCaption">FOCUS</div></div></div>
 <div class="timer-controls"><button class="primary" id="startPause" onclick="toggleTimer()">スタート</button><button class="secondary" onclick="resetTimer()">リセット</button></div></div>
 <div class="two" id="timerSettings"><div class="field"><label>集中時間（分）</label><input id="focusMinutes" type="number" min="1" max="180" value="25" onchange="resetTimer()"></div><div class="field"><label>休憩時間（分）</label><input id="breakMinutes" type="number" min="1" max="60" value="5" onchange="resetTimer()"></div></div>
 <div class="notice" id="pomodoroNote">タイマー終了後に記録を保存できます。途中で終了した場合も、実際に集中した時間を記録します。</div>
 </div>
-<div class="panel"><div class="subrow"><h2>集中サウンド</h2><span class="small muted">環境音・BGM</span></div><div class="sound-grid"><button class="sound active" data-sound="none" onclick="chooseSound('none')">OFF</button><button class="sound" data-sound="rain" onclick="chooseSound('rain')">🌧 雨音</button><button class="sound" data-sound="cafe" onclick="chooseSound('cafe')">☕ カフェ</button><button class="sound" data-sound="forest" onclick="chooseSound('forest')">🌿 森</button><button class="sound" data-sound="noise" onclick="chooseSound('noise')">〰 ノイズ</button><button class="sound" data-sound="lofi" onclick="chooseSound('lofi')">♫ Lofi</button></div><p class="small muted" id="soundInfo" style="margin-bottom:0">音源は未接続です。公開時に利用許諾のある音源を設定します。</p></div>
+<div class="panel"><div class="subrow"><h2>集中サウンド</h2><span class="small muted">環境音・BGM</span></div><div class="sound-grid"><button class="sound active" data-sound="none" onclick="chooseSound('none')">🔇 OFF</button><button class="sound" data-sound="rain" onclick="chooseSound('rain')">🌧 雨音</button><button class="sound" data-sound="cafe" onclick="chooseSound('cafe')">☕ カフェ</button><button class="sound" data-sound="forest" onclick="chooseSound('forest')">🌿 森</button><button class="sound" data-sound="noise" onclick="chooseSound('noise')">〰 ノイズ</button><button class="sound" data-sound="lofi" onclick="chooseSound('lofi')">♫ Lofi</button></div><p class="small muted" id="soundInfo" style="margin-bottom:0">音源は未接続です。公開時に利用許諾のある音源を設定します。</p></div>
 </section>
 
 <section class="view" id="materials">
 <div class="eyebrow">YOUR STUDY TOOLS</div><h1>教材を、自分の本棚に。</h1>
-<div class="panel"><h2>教材を追加</h2><p class="small muted">JANコードをスキャンするか、教材名を入力します。</p><label class="secondary" style="display:block;text-align:center">▦ JANバーコードを撮影<input id="janPhoto" type="file" accept="image/*" capture="environment" hidden></label><div class="field"><label>教材名</label><input id="mName" placeholder="例：Focus Gold 数学I+A"></div><div class="two"><div class="field"><label>科目</label><select id="mSubject"><option>数学</option><option>英語</option><option>国語</option><option>物理</option><option>化学</option><option>生物</option><option>地理・歴史</option><option>情報</option><option>その他</option></select></div><div class="field"><label>JANコード</label><input id="mJan" inputmode="numeric" placeholder="978..."></div></div><div class="field"><label>タグ（カンマ区切り）</label><input id="mTags" placeholder="例：二次試験, 苦手, 周回中"></div><button class="primary" style="width:100%" onclick="addMaterial()">教材を追加する</button><div id="janStatus" class="small muted" style="margin-top:8px"></div></div>
+<div class="panel"><h2>教材を追加</h2><p class="small muted">JANコードをスキャンするか、教材名を入力します。</p><label class="secondary" style="display:block;text-align:center">▦ JANバーコードを撮影<input id="janPhoto" type="file" accept="image/*" capture="environment" hidden></label><div class="field"><label>教材名</label><input id="mName" placeholder="例：Focus Gold 数学I+A"></div><div class="two"><div class="field"><label>科目</label><select id="mSubject"><option value="数学">📐 数学</option><option value="英語">🔤 英語</option><option value="国語">📖 国語</option><option value="物理">⚛️ 物理</option><option value="化学">🧪 化学</option><option value="生物">🧬 生物</option><option value="地理・歴史">🌏 地理・歴史</option><option value="情報">💻 情報</option><option value="その他">✨ その他</option></select></div><div class="field"><label>JANコード</label><input id="mJan" inputmode="numeric" placeholder="978..."></div></div><div class="field"><label>タグ（カンマ区切り）</label><input id="mTags" placeholder="例：二次試験, 苦手, 周回中"></div><button class="primary" style="width:100%" onclick="addMaterial()">教材を追加する</button><div id="janStatus" class="small muted" style="margin-top:8px"></div></div>
 <div class="panel"><div class="subrow"><h2>マイ教材</h2><span class="tag" id="materialCount">0冊</span></div><div id="materialList"></div></div>
 </section>
 
 <section class="view" id="history">
 <div class="eyebrow">YOUR STUDY HISTORY</div><h1>積み重ねを、見える化。</h1>
-<div class="panel"><div class="tabs"><button class="tab active" onclick="setPeriod('week',this)">週間</button><button class="tab" onclick="setPeriod('month',this)">月間</button><button class="tab" onclick="setPeriod('year',this)">年間</button></div><div class="subrow"><div><div class="eyebrow" id="periodLabel">THIS WEEK</div><div class="balance" id="periodTotal">0h</div></div><span class="tag" id="periodDays">0日 学習</span></div><div class="rule"></div><div id="periodChart" class="bar-list"></div></div>
+<div class="panel"><div class="tabs"><button class="tab active" onclick="setPeriod('week',this)">📅 週間</button><button class="tab" onclick="setPeriod('month',this)">🗓️ 月間</button><button class="tab" onclick="setPeriod('year',this)">📆 年間</button></div><div class="subrow"><div><div class="eyebrow" id="periodLabel">THIS WEEK</div><div class="balance" id="periodTotal">0h</div></div><span class="tag" id="periodDays">0日 学習</span></div><div class="rule"></div><div id="periodChart" class="bar-list"></div></div>
 <div class="grid"><div class="panel"><div class="eyebrow">VS PREVIOUS PERIOD</div><h2>前の期間との比較</h2><div class="item"><span class="small muted">前日比</span><b id="dayCompare">—</b></div><div class="item"><span class="small muted">前週比</span><b id="weekCompare">—</b></div><div class="item"><span class="small muted">前月比</span><b id="monthCompare">—</b></div></div><div class="panel"><div class="eyebrow">STUDY DAYS</div><div class="balance" id="allDays">0</div><div class="small muted">累計勉強日数</div><div class="rule"></div><div class="small muted">1日1回以上、学習記録がある日をカウントします。</div></div></div>
 <div class="panel"><h2>科目別の学習時間</h2><div id="subjectBreakdown" class="bar-list"></div></div>
 </section>
@@ -101,18 +139,9 @@ dialog{border:1.5px solid var(--line);border-radius:16px;width:min(560px,calc(10
 <defs><linearGradient id="road" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d9d9d4"/><stop offset=".55" stop-color="#777"/><stop offset="1" stop-color="#111"/></linearGradient></defs>
 <path d="M100 350 C170 330 175 275 270 280 S360 340 420 235 S505 185 535 130 S610 100 640 60" fill="none" stroke="#ddd" stroke-width="48" stroke-linecap="round"/>
 <path d="M100 350 C170 330 175 275 270 280 S360 340 420 235 S505 185 535 130 S610 100 640 60" fill="none" stroke="url(#road)" stroke-width="36" stroke-linecap="round"/>
-<path d="M100 350 C170 330 175 275 270 280 S360 340 420 235 S505 185 535 130 S610 100 640 60" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 12" opacity=".7"/>
-<!-- Open Peeps-inspired editable pictogram-style characters -->
-<g transform="translate(58 220)" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="55" cy="25" r="22" fill="#f1d4bd"/><path d="M34 19q4-30 39-17q10 5 8 21q-13-12-28-10q-8 9-19 6" fill="#222"/>
-<path d="M36 51q20-13 39 0l12 62H25z" fill="#fff"/><path d="M34 65L7 100M78 65l20 32M43 111l-8 55M69 111l16 55" fill="none"/>
-<path d="M18 167h26M75 167h24" fill="none"/><path d="M43 79l-14 13 18 9" fill="none"/>
-</g>
-<g transform="translate(565 4)" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M30 55q-20-25-5-45q-2 18 13 18q-6-20 13-32q-5 25 10 31q15-14 25-5q-15 18-4 34" fill="#999" stroke="#777"/>
-<circle cx="58" cy="66" r="23" fill="#f1d4bd"/><path d="M35 58q7-28 47-13l-2 13z" fill="#222"/><path d="M35 47l45 5" stroke="#111" stroke-width="8"/><path d="M43 69h30" stroke="#111" stroke-width="3"/>
-<path d="M35 93q23-15 47 0l14 86H20z" fill="#fff"/><path d="M38 103L4 68M79 103l34-37M4 68l-2-24M113 67l5-24" fill="none"/><path d="M44 179l-8 44M76 179l12 44" fill="none"/><path d="M25 224h26M78 224h28" fill="none"/>
-</g>
+<path d="M100 350 C170 330 175 275 270 280 S360 340 420 235 S505 185 535 130 S610 100 640 60" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 12" opacity=".7" class="road-dash"/>
+<image href="peeps/peep-think.svg" x="38" y="196" width="92" height="196"/>
+<image href="peeps/peep-confident.svg" x="592" y="18" width="82" height="196"/>
 <g fill="#111" font-family="system-ui" font-weight="800"><text x="30" y="415" font-size="16">NOW</text><text x="590" y="260" font-size="16">FUTURE ME</text></g>
 </svg>
 </div>
@@ -127,34 +156,34 @@ dialog{border:1.5px solid var(--line);border-radius:16px;width:min(560px,calc(10
 
 <section class="view" id="settings">
 <div class="eyebrow">YOUR SETTINGS</div><h1>自分のペースをつくる。</h1>
-<div class="panel"><h2>プロフィール・目標</h2><div class="field"><label>名前</label><input id="profileName" placeholder="名前"></div><div class="field"><label>志望大学・学部</label><input id="profileSchool" placeholder="例：京都大学 工学部"></div><div class="field"><label>今の勉強時間（体感・週あたり）</label><select id="profileCurrent"><option value="5">週5時間くらい</option><option value="10">週10時間くらい</option><option value="15">週15時間くらい</option><option value="20">週20時間くらい</option><option value="30">週30時間くらい</option><option value="40">週40時間以上</option></select></div>
-<div class="field"><label>理想の勉強ライフスタイル</label><select id="profileIdeal"><option value="steady">平日も休日も、毎日コツコツ</option><option value="weekday">平日に集中して、休日はゆったり</option><option value="weekend">平日はゆったり、週末に集中</option><option value="morning">朝型。朝の時間を活用したい</option><option value="night">夜型。放課後・夜に集中したい</option><option value="flex">部活や予定と両立しながら柔軟に</option></select></div>
-<div class="field"><label>アプリで達成したいこと</label><div class="choice-grid" id="goalChoices"><button class="choice" data-goal="habit" onclick="selectGoal(this)">学習習慣をつけたい</button><button class="choice" data-goal="exam" onclick="selectGoal(this)">志望校に合格したい</button><button class="choice" data-goal="time" onclick="selectGoal(this)">勉強時間を増やしたい</button><button class="choice" data-goal="balance" onclick="selectGoal(this)">部活・趣味と両立したい</button></div></div>
+<div class="panel"><h2>プロフィール・目標</h2><div class="field"><label>名前</label><input id="profileName" placeholder="名前"></div><div class="field"><label>志望大学・学部</label><input id="profileSchool" placeholder="例：京都大学 工学部"></div><div class="field"><label>今の勉強時間（体感・週あたり）</label><select id="profileCurrent"><option value="5">🕐 週5時間くらい</option><option value="10">🕐 週10時間くらい</option><option value="15">🕐 週15時間くらい</option><option value="20">🕐 週20時間くらい</option><option value="30">🕐 週30時間くらい</option><option value="40">🔥 週40時間以上</option></select></div>
+<div class="field"><label>理想の勉強ライフスタイル</label><select id="profileIdeal"><option value="steady">🌱 平日も休日も、毎日コツコツ</option><option value="weekday">💼 平日に集中して、休日はゆったり</option><option value="weekend">🌤️ 平日はゆったり、週末に集中</option><option value="morning">🌅 朝型。朝の時間を活用したい</option><option value="night">🌙 夜型。放課後・夜に集中したい</option><option value="flex">🤸 部活や予定と両立しながら柔軟に</option></select></div>
+<div class="field"><label>アプリで達成したいこと</label><div class="choice-grid" id="goalChoices"><button class="choice" data-goal="habit" onclick="selectGoal(this)">🌱 学習習慣をつけたい</button><button class="choice" data-goal="exam" onclick="selectGoal(this)">🎓 志望校に合格したい</button><button class="choice" data-goal="time" onclick="selectGoal(this)">⏰ 勉強時間を増やしたい</button><button class="choice" data-goal="balance" onclick="selectGoal(this)">⚖️ 部活・趣味と両立したい</button></div></div>
 <button class="primary" style="width:100%" onclick="saveProfile()">設定を保存</button></div>
-<div class="panel"><h2>アクセントカラー</h2><div class="field"><label>テーマ</label><select id="accentSelect" onchange="setAccent(this.value)"><option value="#222222">モノクロ（標準）</option><option value="#315c9b">ブルー</option><option value="#27745c">グリーン</option><option value="#a65b36">テラコッタ</option><option value="#805b9b">パープル</option></select></div></div>
+<div class="panel"><h2>アクセントカラー</h2><div class="field"><label>テーマ</label><select id="accentSelect" onchange="setAccent(this.value)"><option value="#222222">⚫ モノクロ（標準）</option><option value="#315c9b">🔵 ブルー</option><option value="#27745c">🟢 グリーン</option><option value="#a65b36">🟠 テラコッタ</option><option value="#805b9b">🟣 パープル</option></select></div></div>
 <div class="panel"><h2>通知</h2><label class="small"><input type="checkbox" id="notifyToggle"> 勉強リマインダーを受け取る</label><p class="small muted">通知の許可はブラウザから別途求められます。試作版では定時通知のスケジュール機能は未実装です。</p></div>
 <div class="panel"><h2>データ管理</h2><p class="small muted">データはこの端末のブラウザ内に保存されます。同期・バックアップは未実装です。</p><button class="danger" onclick="if(confirm('すべての学習記録・設定を削除しますか？')){localStorage.clear();location.reload()}">すべてのデータを削除</button></div>
 </section>
 </main>
 </div>
 <nav><div class="nav-inner">
-<button class="nav-item active" data-view="home" onclick="showView('home')"><b>⌂</b>ホーム</button>
-<button class="nav-item" data-view="timer" onclick="showView('timer')"><b>◷</b>記録</button>
-<button class="nav-item" data-view="materials" onclick="showView('materials')"><b>▤</b>教材</button>
-<button class="nav-item" data-view="history" onclick="showView('history')"><b>▥</b>振り返り</button>
-<button class="nav-item" data-view="future" onclick="showView('future')"><b>↗</b>未来の自分</button>
+<button class="nav-item active" data-view="home" onclick="showView('home')"><b>🏠</b>ホーム</button>
+<button class="nav-item" data-view="timer" onclick="showView('timer')"><b>⏱️</b>記録</button>
+<button class="nav-item" data-view="materials" onclick="showView('materials')"><b>📚</b>教材</button>
+<button class="nav-item" data-view="history" onclick="showView('history')"><b>📊</b>振り返り</button>
+<button class="nav-item" data-view="future" onclick="showView('future')"><b>🔮</b>未来の自分</button>
 </div></nav>
 
 <div class="onboard" id="onboarding"><div class="onboard-inner">
 <div class="brand">FUTURE <span>ME.</span></div><div class="steps" id="onboardSteps"><i class="done"></i><i></i><i></i><i></i><i></i></div>
 <div id="onboardForm">
-<div class="eyebrow" id="onboardEyebrow">FIRST, YOUR NAME</div><h1 id="onboardTitle">未来の自分に、<br>名前をつけよう。</h1><div id="onboardBody"></div><div class="actions" style="margin-top:20px"><button class="secondary" id="onboardBack" onclick="onboardMove(-1)" style="display:none">戻る</button><button class="primary" id="onboardNext" onclick="onboardMove(1)" style="flex:2">次へ</button></div></div>
+<img class="peep onboard-peep" id="onboardPeep" src="peeps/peep-stand.svg" alt="Open Peepsのイラスト"><div class="eyebrow" id="onboardEyebrow">FIRST, YOUR NAME</div><h1 id="onboardTitle">未来の自分に、<br>名前をつけよう。</h1><div id="onboardBody"></div><div class="actions" style="margin-top:20px"><button class="secondary" id="onboardBack" onclick="onboardMove(-1)" style="display:none">戻る</button><button class="primary" id="onboardNext" onclick="onboardMove(1)" style="flex:2">次へ</button></div></div>
 <div class="setup-screen" id="setupScreen"><div class="eyebrow">JUST A MOMENT</div><h1>あなたの未来を、<br>準備しています。</h1><div class="setup-message" id="setupMessage">ルーズリーフをそろえ中...</div>
-<svg class="setup-art" viewBox="0 0 360 300" role="img" aria-label="机で勉強する人のイラスト"><g stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 232h292M65 232v38M295 232v38" fill="none"/><path d="M125 180h126l15 52H108z" fill="#fff"/><circle cx="177" cy="75" r="27" fill="#f1d4bd"/><path d="M150 71q2-38 52-24l7 25q-20-15-35-8q-12 12-24 7" fill="#222"/><path d="M150 111q28-18 55 0l20 73h-99z" fill="#fff"/><path d="M157 130l-43 52 33 15M202 131l35 39" fill="none"/><path d="M149 185l-11 45M208 184l16 46" fill="none"/><path d="M235 170l20-8 11 10-23 10z" fill="#fff"/></g><path d="M89 216h182" stroke="#111" stroke-width="4"/><path d="M265 160l12-18 9 18" fill="none" stroke="#111" stroke-width="4"/></svg><p class="small muted">最初の記録は、ここから。</p></div>
+<img class="peep peep-bob setup-art" src="peeps/peep-sit.svg" alt="座って考えるOpen Peepsのイラスト"><p class="small muted">最初の記録は、ここから。</p></div>
 </div></div>
 
 <dialog id="manualDialog"><div class="subrow"><h2>学習時間を手入力</h2><button class="icon-btn" onclick="$('manualDialog').close()">×</button></div>
-<div class="field"><label>科目</label><select id="manualSubject"><option>数学</option><option>英語</option><option>国語</option><option>物理</option><option>化学</option><option>生物</option><option>地理・歴史</option><option>情報</option><option>その他</option></select></div>
+<div class="field"><label>科目</label><select id="manualSubject"><option value="数学">📐 数学</option><option value="英語">🔤 英語</option><option value="国語">📖 国語</option><option value="物理">⚛️ 物理</option><option value="化学">🧪 化学</option><option value="生物">🧬 生物</option><option value="地理・歴史">🌏 地理・歴史</option><option value="情報">💻 情報</option><option value="その他">✨ その他</option></select></div>
 <div class="field"><label>教材</label><select id="manualMaterial"></select></div><div class="two"><div class="field"><label>時間（分）</label><input id="manualMinutes" type="number" min="1" placeholder="60"></div><div class="field"><label>日付</label><input id="manualDate" type="date"></div></div><div class="field"><label>メモ（任意）</label><input id="manualMemo" placeholder="例：Focus Gold 例題20〜25"></div><button class="primary" style="width:100%" onclick="saveManual()">記録する</button></dialog>
 
 <script>
@@ -172,14 +201,15 @@ function setAccent(c){document.documentElement.style.setProperty('--accent',c);d
 function selectGoal(btn){document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');selectedGoal=btn.dataset.goal}
 function saveProfile(){profile=profile||{};profile.name=$('profileName').value.trim();profile.school=$('profileSchool').value.trim();profile.current=Number($('profileCurrent').value);profile.ideal=$('profileIdeal').value;profile.goal=selectedGoal;profile.notify=$('notifyToggle').checked;persist();render();alert('設定を保存しました')}
 function initProfileForm(){if(!profile)return;$('profileName').value=profile.name||'';$('profileSchool').value=profile.school||'';$('profileCurrent').value=String(profile.current||10);$('profileIdeal').value=profile.ideal||'steady';$('notifyToggle').checked=!!profile.notify;selectedGoal=profile.goal||'exam';document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x.dataset.goal===selectedGoal))}
+const onboardPeeps=['peeps/peep-stand.svg','peeps/peep-point.svg','peeps/peep-confident.svg','peeps/peep-sit.svg'];
 const onboardPages=[
 {eyebrow:'FIRST, YOUR NAME',title:'未来の自分に、<br>名前をつけよう。',render:()=>`<div class="field"><label>名前（ニックネームでもOK）</label><input id="obName" placeholder="例：Gabriel"></div>`},
-{eyebrow:'YOUR PURPOSE',title:'このアプリで、<br>何を変えたい？',render:()=>`<div class="choice-grid">${[['habit','学習習慣をつけたい'],['exam','志望校に合格したい'],['time','勉強時間を増やしたい'],['balance','部活・趣味と両立したい']].map(([v,t])=>`<button class="choice ${selectedGoal===v?'selected':''}" data-goal="${v}" onclick="selectGoal(this)">${t}</button>`).join('')}</div>`},
+{eyebrow:'YOUR PURPOSE',title:'このアプリで、<br>何を変えたい？',render:()=>`<div class="choice-grid">${[['habit','🌱 学習習慣をつけたい'],['exam','🎓 志望校に合格したい'],['time','⏰ 勉強時間を増やしたい'],['balance','⚖️ 部活・趣味と両立したい']].map(([v,t])=>`<button class="choice ${selectedGoal===v?'selected':''}" data-goal="${v}" onclick="selectGoal(this)">${t}</button>`).join('')}</div>`},
 {eyebrow:'YOUR DESTINATION',title:'目指す場所を、<br>教えてください。',render:()=>`<div class="field"><label>志望大学・学部（未定でもOK）</label><input id="obSchool" placeholder="例：京都大学 工学部"></div>`},
-{eyebrow:'YOUR STARTING POINT',title:'今の勉強時間は、<br>どのくらい？',render:()=>`<div class="field"><label>体感で選んでください（週あたり）</label><select id="obCurrent"><option value="5">週5時間くらい</option><option value="10" selected>週10時間くらい</option><option value="15">週15時間くらい</option><option value="20">週20時間くらい</option><option value="30">週30時間くらい</option><option value="40">週40時間以上</option></select></div><div class="field"><label>理想の勉強ライフスタイル</label><select id="obIdeal"><option value="steady">毎日コツコツ</option><option value="weekday">平日に集中</option><option value="weekend">週末に集中</option><option value="morning">朝型にしたい</option><option value="night">夜に集中したい</option><option value="flex">予定と柔軟に両立</option></select></div><label class="small"><input type="checkbox" id="obNotify"> 勉強リマインダーを受け取る</label>`}
+{eyebrow:'YOUR STARTING POINT',title:'今の勉強時間は、<br>どのくらい？',render:()=>`<div class="field"><label>体感で選んでください（週あたり）</label><select id="obCurrent"><option value="5">🕐 週5時間くらい</option><option value="10" selected>🕐 週10時間くらい</option><option value="15">🕐 週15時間くらい</option><option value="20">🕐 週20時間くらい</option><option value="30">🕐 週30時間くらい</option><option value="40">🔥 週40時間以上</option></select></div><div class="field"><label>理想の勉強ライフスタイル</label><select id="obIdeal"><option value="steady">🌱 毎日コツコツ</option><option value="weekday">💼 平日に集中</option><option value="weekend">🌤️ 週末に集中</option><option value="morning">🌅 朝型にしたい</option><option value="night">🌙 夜に集中したい</option><option value="flex">🤸 予定と柔軟に両立</option></select></div><label class="small"><input type="checkbox" id="obNotify"> 勉強リマインダーを受け取る</label>`}
 ];
 let onboardIndex=0;
-function renderOnboard(){const p=onboardPages[onboardIndex];$('onboardEyebrow').textContent=p.eyebrow;$('onboardTitle').innerHTML=p.title;$('onboardBody').innerHTML=p.render();$('onboardBack').style.display=onboardIndex?'block':'none';$('onboardNext').textContent=onboardIndex===3?'設定する':'次へ';$('onboardSteps').innerHTML=onboardPages.map((_,i)=>`<i class="${i<=onboardIndex?'done':''}"></i>`).join('')}
+function renderOnboard(){const p=onboardPages[onboardIndex];$('onboardPeep').src=onboardPeeps[onboardIndex];['onboardBody','onboardTitle'].forEach(id=>{const el=$(id);el.classList.remove('page-in');void el.offsetWidth;el.classList.add('page-in')});$('onboardEyebrow').textContent=p.eyebrow;$('onboardTitle').innerHTML=p.title;$('onboardBody').innerHTML=p.render();$('onboardBack').style.display=onboardIndex?'block':'none';$('onboardNext').textContent=onboardIndex===3?'設定する':'次へ';$('onboardSteps').innerHTML=onboardPages.map((_,i)=>`<i class="${i<=onboardIndex?'done':''}"></i>`).join('')}
 function onboardMove(dir){if(dir<0){onboardIndex--;renderOnboard();return}
  if(onboardIndex===0){const n=$('obName').value.trim();if(!n)return alert('名前を入力してください');profile={name:n};}
  if(onboardIndex===1){profile.goal=selectedGoal}
@@ -190,7 +220,7 @@ function maybeOnboard(){if(!localStorage.getItem('fm_onboarded')){$('onboarding'
 function addMaterial(){const name=$('mName').value.trim();if(!name)return alert('教材名を入力してください');materials.push({id:crypto.randomUUID(),name,subject:$('mSubject').value,jan:$('mJan').value.trim(),tags:$('mTags').value.split(',').map(x=>x.trim()).filter(Boolean)});persist();$('mName').value='';$('mJan').value='';$('mTags').value='';render()}
 function deleteMaterial(id){if(confirm('この教材を削除しますか？')){materials=materials.filter(m=>m.id!==id);persist();render()}}
 function openManual(){$('manualDate').value=dayKey(new Date());fillMaterialSelect($('manualMaterial'));$('manualDialog').showModal()}
-function fillMaterialSelect(el){el.innerHTML='<option value="">教材を選択しない</option>'+materials.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}
+function fillMaterialSelect(el){el.innerHTML='<option value="">🚫 教材を選択しない</option>'+materials.map(m=>`<option value="${m.id}">📚 ${esc(m.name)}</option>`).join('')}
 function saveManual(){const minutes=Number($('manualMinutes').value);if(!minutes||minutes<1)return alert('学習時間を入力してください');const mat=materials.find(m=>m.id===$('manualMaterial').value);sessions.unshift({id:crypto.randomUUID(),date:new Date(($('manualDate').value||dayKey(new Date()))+'T12:00:00').toISOString(),minutes,subject:$('manualSubject').value,materialId:mat?.id||'',material:mat?.name||'',memo:$('manualMemo').value,mode:'manual'});persist();$('manualDialog').close();$('manualMinutes').value='';$('manualMemo').value='';render()}
 function setMode(mode){if(timerRunning){alert('モード変更前にタイマーを停止してください');return}timerMode=mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));resetTimer()}
 function resetTimer(){clearInterval(timerInterval);timerRunning=false;elapsed=0;pomoBreak=false;remaining=timerMode==='stopwatch'?0:Number($('focusMinutes').value||25)*60;updateTimerUI();$('startPause').textContent='スタート';$('timerState').textContent='READY';}
