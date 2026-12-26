@@ -1,5 +1,5 @@
-const CACHE = 'future-me-v3';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './peeps/peep-point.svg', './peeps/peep-think.svg', './peeps/peep-stand.svg', './peeps/peep-sit.svg', './peeps/peep-confident.svg'];
+const CACHE = 'future-me-v4';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './illustrations/studying.svg', './illustrations/learning.svg', './illustrations/exams.svg', './illustrations/book-lover.svg', './illustrations/thesis.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

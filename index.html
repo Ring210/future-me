@@ -86,6 +86,48 @@ dialog::backdrop{animation:fadeIn .3s ease both}
 @keyframes dialogIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 .ring{transition:background .5s linear}
 .item{animation:panelIn .45s ease both}
+.nav-item svg{width:22px;height:22px;display:block;margin:0 auto 2px}
+.illus{user-select:none;-webkit-user-drag:none}
+.home-illus{height:132px;flex:none}
+.onboard-illus{height:190px;max-width:100%;display:block;margin:2px auto}
+.setup-art{width:min(80vw,330px)}
+/* 3D hourglass */
+.hg-scene{perspective:900px;display:grid;place-items:center;padding:8px 0 2px}
+.hourglass{position:relative;width:190px;height:270px;transform-style:preserve-3d;transform:rotateY(-16deg) rotateX(5deg);transition:transform .8s cubic-bezier(.3,1.4,.4,1);filter:drop-shadow(18px 22px 18px rgba(0,0,0,.22))}
+.hourglass.flip{transform:rotateY(-16deg) rotateX(5deg) rotateZ(180deg)}
+.hg-cap{position:absolute;left:8px;right:8px;height:20px;border:1.5px solid var(--line);border-radius:7px;background:linear-gradient(180deg,#4a4a48,#171717 55%,#000);z-index:3}
+.hg-cap:before{content:"";position:absolute;inset:3px 8px auto;height:5px;border-radius:99px;background:rgba(255,255,255,.35)}
+.hg-cap.top{top:0}.hg-cap.bottom{bottom:0}
+.hg-pillar{position:absolute;top:16px;bottom:16px;width:9px;border:1.5px solid var(--line);border-radius:99px;background:linear-gradient(90deg,#777,#222 55%,#000);z-index:2}
+.hg-pillar.left{left:20px}.hg-pillar.right{right:20px}
+.hg-glass{position:absolute;inset:18px 34px;z-index:1}
+.hg-bulb{position:absolute;left:0;right:0;height:50%;overflow:hidden;border:1.5px solid rgba(17,17,17,.75);background:linear-gradient(115deg,rgba(255,255,255,.85),rgba(210,225,235,.28) 45%,rgba(255,255,255,.12) 70%,rgba(160,185,205,.35))}
+.hg-bulb.top{top:0;border-radius:16px 16px 60px 60px/14px 14px 92px 92px;clip-path:polygon(2% 0,98% 0,88% 62%,54% 100%,46% 100%,12% 62%)}
+.hg-bulb.bottom{bottom:0;border-radius:60px 60px 16px 16px/92px 92px 14px 14px;clip-path:polygon(46% 0,54% 0,88% 38%,98% 100%,2% 100%,12% 38%)}
+.hg-sand{position:absolute;left:0;right:0;background:linear-gradient(180deg,#f2c14e,#d98a1f);transition:height .9s linear}
+.hg-bulb.top .hg-sand{bottom:0;height:var(--sand-top,100%)}
+.hg-bulb.top .hg-sand:before{content:"";position:absolute;left:18%;right:18%;top:-9px;height:14px;background:#f2c14e;border-radius:50%}
+.hg-bulb.bottom .hg-sand{bottom:0;height:var(--sand-bottom,0%)}
+.hg-bulb.bottom .hg-sand:before{content:"";position:absolute;left:22%;right:22%;top:-13px;height:18px;background:#e8a93c;border-radius:50% 50% 0 0}
+.hg-stream{position:absolute;left:50%;top:49%;width:3px;height:38%;transform:translateX(-50%);border-radius:99px;background:repeating-linear-gradient(180deg,#e8a93c 0 5px,transparent 5px 10px);opacity:0;z-index:2}
+.hourglass.running .hg-stream{opacity:1;animation:sandFall .45s linear infinite}
+@keyframes sandFall{to{background-position:0 10px}}
+.hg-shine{position:absolute;top:26px;left:52px;width:16px;height:190px;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0));transform:rotate(7deg);z-index:2;pointer-events:none}
+.view-toggle{display:flex;gap:6px;justify-content:center;margin-top:10px}
+/* bookshelf */
+.shelf{border:1.5px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#fbfaf7,#efeee9);padding:16px 14px 8px;overflow:hidden}
+.shelf-row{display:flex;align-items:flex-end;gap:5px;min-height:158px;padding:0 4px;border-bottom:12px solid #222;border-radius:2px;box-shadow:0 8px 10px -8px rgba(0,0,0,.55);margin-bottom:16px;flex-wrap:wrap}
+.book{position:relative;width:44px;border:1.5px solid rgba(0,0,0,.65);border-radius:5px 7px 3px 3px;color:#fff;padding:10px 3px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:inset -5px 0 0 rgba(0,0,0,.22),inset 3px 0 0 rgba(255,255,255,.25);transition:transform .25s,box-shadow .25s}
+.book:hover{transform:translateY(-9px) rotate(-1.5deg);box-shadow:inset -5px 0 0 rgba(0,0,0,.22),inset 3px 0 0 rgba(255,255,255,.25),0 12px 14px -8px rgba(0,0,0,.5)}
+.book .spine-title{writing-mode:vertical-rl;font-size:11px;font-weight:800;letter-spacing:.08em;max-height:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.book .spine-subject{font-size:9px;background:rgba(255,255,255,.88);color:#111;border-radius:99px;padding:1px 5px;font-weight:800;white-space:nowrap}
+.book.selected{outline:3px solid var(--accent);outline-offset:2px;transform:translateY(-9px)}
+.book.free{background:repeating-linear-gradient(45deg,#fff 0 8px,#eee 8px 16px);color:#111}
+.shelf-empty{text-align:center;padding:8px}
+.shelf-empty img{height:170px;max-width:100%}
+.selected-material{display:flex;align-items:center;gap:10px;background:#f0f0ed;border:1.5px dashed var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.credits{font-size:11px;color:var(--muted);line-height:1.7}
+.credits a{color:inherit}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:680px){.grid{grid-template-columns:1fr}.app{padding-left:13px;padding-right:13px}.panel{padding:15px}.two{grid-template-columns:1fr 1fr}.balance{font-size:39px}.sound-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -95,12 +137,12 @@ dialog::backdrop{animation:fadeIn .3s ease both}
 <header><div class="brand">FUTURE <span>ME.</span></div><div class="top-actions"><span class="small muted" id="todayLabel"></span><button class="icon-btn" onclick="showView('settings')" aria-label="設定">⚙</button></div></header>
 <main>
 <section class="view active" id="home">
-<div class="home-hero"><div style="flex:1"><div class="eyebrow">A LITTLE CLOSER, EVERY DAY</div><h1 id="helloTitle">未来の自分に、<br>今日を積み重ねる。</h1></div><img class="peep peep-bob home-peep" src="peeps/peep-point.svg" alt="未来を指さすOpen Peepsのイラスト"></div>
+<div class="home-hero"><div style="flex:1"><div class="eyebrow">A LITTLE CLOSER, EVERY DAY</div><h1 id="helloTitle">未来の自分に、<br>今日を積み重ねる。</h1></div><img class="illus home-illus" src="illustrations/learning.svg" alt="本で学ぶ人のイラスト（Storyset）"></div>
 <div class="grid">
 <div class="panel"><div class="eyebrow">STUDY TIME · THIS WEEK</div><div class="balance" id="weekStudy">0h 00m</div><div class="subrow small"><span class="muted">今週の勉強時間</span><span class="tag" id="weekChange">—</span></div><div class="rule"></div><div class="subrow"><span class="muted small">勉強した日</span><strong id="studyDays">0日</strong></div></div>
 <div class="panel"><div class="eyebrow">YOUR GOAL</div><div class="stat" id="goalSchool">志望校未設定</div><p class="small muted" id="goalSub">目標を設定して、未来への道を描こう。</p><button class="secondary" style="width:100%" onclick="showView('future')">未来を見る →</button></div>
 </div>
-<div class="panel"><div class="subrow"><h2>今日の記録</h2><span class="tag" id="todayTotal">0分</span></div><div id="todaySubjects"></div><div class="actions" style="margin-top:12px"><button class="primary" onclick="showView('timer')">勉強を始める</button><button class="secondary" onclick="openManual()">手入力で記録</button></div></div>
+<div class="panel"><div class="subrow"><h2>今日の記録</h2><span class="tag" id="todayTotal">0分</span></div><div id="todaySubjects"></div><div class="actions" style="margin-top:12px"><button class="primary" onclick="showView('materials')">📚 教材を選んで始める</button><button class="secondary" onclick="openManual()">手入力で記録</button></div></div>
 <div class="panel"><div class="subrow"><h2>最近の学習</h2><button class="secondary" onclick="showView('history')">すべて見る</button></div><div id="recentSessions"></div></div>
 </section>
 
@@ -109,8 +151,13 @@ dialog::backdrop{animation:fadeIn .3s ease both}
 <div class="panel">
 <div class="subrow"><div><h2>学習セッション</h2><div class="small muted">教材と科目を選んでスタート</div></div><span class="tag" id="timerState">READY</span></div>
 <div class="two"><div class="field"><label>科目</label><select id="timerSubject"><option value="数学">📐 数学</option><option value="英語">🔤 英語</option><option value="国語">📖 国語</option><option value="物理">⚛️ 物理</option><option value="化学">🧪 化学</option><option value="生物">🧬 生物</option><option value="地理・歴史">🌏 地理・歴史</option><option value="情報">💻 情報</option><option value="その他">✨ その他</option></select></div><div class="field"><label>教材</label><select id="timerMaterial"><option value="">📚 教材を選択</option></select></div></div>
+<div class="selected-material"><span style="font-size:20px">📖</span><div style="flex:1"><div class="small muted">選択中の教材</div><b id="selectedMaterialName">教材なし</b></div><button class="secondary" onclick="showView('materials')">本棚から選ぶ</button></div>
 <div class="tabs"><button class="tab active" data-mode="timer" onclick="setMode('timer')">⏱️ タイマー</button><button class="tab" data-mode="stopwatch" onclick="setMode('stopwatch')">⏳ ストップウォッチ</button><button class="tab" data-mode="pomodoro" onclick="setMode('pomodoro')">🍅 ポモドーロ</button></div>
-<div class="timer-box"><div class="ring" id="timerRing"><div class="ring-content"><div class="mode-label" id="modeLabel">FOCUS TIMER</div><div class="time-readout" id="timeReadout">25:00</div><div class="small muted" id="timerCaption">FOCUS</div></div></div>
+<div class="timer-box">
+<div class="hg-scene" id="hourglassScene"><div class="hourglass" id="hourglass" style="--sand-top:100%;--sand-bottom:0%"><div class="hg-cap top"></div><div class="hg-pillar left"></div><div class="hg-pillar right"></div><div class="hg-glass"><div class="hg-bulb top"><div class="hg-sand"></div></div><div class="hg-bulb bottom"><div class="hg-sand"></div></div></div><div class="hg-stream"></div><div class="hg-shine"></div><div class="hg-cap bottom"></div></div></div>
+<div class="ring" id="timerRing" style="display:none"><div class="ring-content"><div class="mode-label" id="modeLabel">FOCUS TIMER</div><div class="time-readout" id="timeReadout">25:00</div><div class="small muted" id="timerCaption">FOCUS</div></div></div>
+<div style="text-align:center;margin-top:6px"><div class="mode-label" id="modeLabelHg">FOCUS TIMER</div><div class="time-readout" id="timeReadoutHg">25:00</div><div class="small muted" id="timerCaptionHg">FOCUS</div></div>
+<div class="view-toggle"><button class="tab active" id="viewHourglassBtn" onclick="setTimerView('hourglass')">⏳ 砂時計</button><button class="tab" id="viewRingBtn" onclick="setTimerView('ring')">⭕ リング</button></div>
 <div class="timer-controls"><button class="primary" id="startPause" onclick="toggleTimer()">スタート</button><button class="secondary" onclick="resetTimer()">リセット</button></div></div>
 <div class="two" id="timerSettings"><div class="field"><label>集中時間（分）</label><input id="focusMinutes" type="number" min="1" max="180" value="25" onchange="resetTimer()"></div><div class="field"><label>休憩時間（分）</label><input id="breakMinutes" type="number" min="1" max="60" value="5" onchange="resetTimer()"></div></div>
 <div class="notice" id="pomodoroNote">タイマー終了後に記録を保存できます。途中で終了した場合も、実際に集中した時間を記録します。</div>
@@ -121,7 +168,8 @@ dialog::backdrop{animation:fadeIn .3s ease both}
 <section class="view" id="materials">
 <div class="eyebrow">YOUR STUDY TOOLS</div><h1>教材を、自分の本棚に。</h1>
 <div class="panel"><h2>教材を追加</h2><p class="small muted">JANコードをスキャンするか、教材名を入力します。</p><label class="secondary" style="display:block;text-align:center">▦ JANバーコードを撮影<input id="janPhoto" type="file" accept="image/*" capture="environment" hidden></label><div class="field"><label>教材名</label><input id="mName" placeholder="例：Focus Gold 数学I+A"></div><div class="two"><div class="field"><label>科目</label><select id="mSubject"><option value="数学">📐 数学</option><option value="英語">🔤 英語</option><option value="国語">📖 国語</option><option value="物理">⚛️ 物理</option><option value="化学">🧪 化学</option><option value="生物">🧬 生物</option><option value="地理・歴史">🌏 地理・歴史</option><option value="情報">💻 情報</option><option value="その他">✨ その他</option></select></div><div class="field"><label>JANコード</label><input id="mJan" inputmode="numeric" placeholder="978..."></div></div><div class="field"><label>タグ（カンマ区切り）</label><input id="mTags" placeholder="例：二次試験, 苦手, 周回中"></div><button class="primary" style="width:100%" onclick="addMaterial()">教材を追加する</button><div id="janStatus" class="small muted" style="margin-top:8px"></div></div>
-<div class="panel"><div class="subrow"><h2>マイ教材</h2><span class="tag" id="materialCount">0冊</span></div><div id="materialList"></div></div>
+<div class="panel"><div class="subrow"><h2>📚 マイ本棚</h2><span class="tag" id="materialCount">0冊</span></div><p class="small muted">本を選ぶと、その教材で記録ビューに移動します。</p><div class="shelf" id="bookshelf"></div></div>
+<div class="panel"><h2>教材一覧</h2><div id="materialList"></div></div>
 </section>
 
 <section class="view" id="history">
@@ -140,8 +188,8 @@ dialog::backdrop{animation:fadeIn .3s ease both}
 <path d="M100 350 C170 330 175 275 270 280 S360 340 420 235 S505 185 535 130 S610 100 640 60" fill="none" stroke="#ddd" stroke-width="48" stroke-linecap="round"/>
 <path d="M100 350 C170 330 175 275 270 280 S360 340 420 235 S505 185 535 130 S610 100 640 60" fill="none" stroke="url(#road)" stroke-width="36" stroke-linecap="round"/>
 <path d="M100 350 C170 330 175 275 270 280 S360 340 420 235 S505 185 535 130 S610 100 640 60" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 12" opacity=".7" class="road-dash"/>
-<image href="peeps/peep-think.svg" x="38" y="196" width="92" height="196"/>
-<image href="peeps/peep-confident.svg" x="592" y="18" width="82" height="196"/>
+<image href="illustrations/exams.svg" x="6" y="196" width="190" height="190"/>
+<image href="illustrations/thesis.svg" x="520" y="6" width="196" height="196"/>
 <g fill="#111" font-family="system-ui" font-weight="800"><text x="30" y="415" font-size="16">NOW</text><text x="590" y="260" font-size="16">FUTURE ME</text></g>
 </svg>
 </div>
@@ -162,24 +210,25 @@ dialog::backdrop{animation:fadeIn .3s ease both}
 <button class="primary" style="width:100%" onclick="saveProfile()">設定を保存</button></div>
 <div class="panel"><h2>アクセントカラー</h2><div class="field"><label>テーマ</label><select id="accentSelect" onchange="setAccent(this.value)"><option value="#222222">⚫ モノクロ（標準）</option><option value="#315c9b">🔵 ブルー</option><option value="#27745c">🟢 グリーン</option><option value="#a65b36">🟠 テラコッタ</option><option value="#805b9b">🟣 パープル</option></select></div></div>
 <div class="panel"><h2>通知</h2><label class="small"><input type="checkbox" id="notifyToggle"> 勉強リマインダーを受け取る</label><p class="small muted">通知の許可はブラウザから別途求められます。試作版では定時通知のスケジュール機能は未実装です。</p></div>
+<div class="panel"><h2>クレジット</h2><p class="credits">Illustrations by <a href="https://storyset.com" target="_blank" rel="noopener">Storyset</a><br>Icons by <a href="https://streamlinehq.com" target="_blank" rel="noopener">Streamline</a></p></div>
 <div class="panel"><h2>データ管理</h2><p class="small muted">データはこの端末のブラウザ内に保存されます。同期・バックアップは未実装です。</p><button class="danger" onclick="if(confirm('すべての学習記録・設定を削除しますか？')){localStorage.clear();location.reload()}">すべてのデータを削除</button></div>
 </section>
 </main>
 </div>
 <nav><div class="nav-inner">
-<button class="nav-item active" data-view="home" onclick="showView('home')"><b>🏠</b>ホーム</button>
-<button class="nav-item" data-view="timer" onclick="showView('timer')"><b>⏱️</b>記録</button>
-<button class="nav-item" data-view="materials" onclick="showView('materials')"><b>📚</b>教材</button>
-<button class="nav-item" data-view="history" onclick="showView('history')"><b>📊</b>振り返り</button>
-<button class="nav-item" data-view="future" onclick="showView('future')"><b>🔮</b>未来の自分</button>
+<button class="nav-item active" data-view="home" onclick="showView('home')"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 14 14"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M.5 8L7 1.5L13.5 8"/><path d="M2.5 6v6.5h9V6"/></g></svg>ホーム</button>
+<button class="nav-item" data-view="timer" onclick="showView('timer')"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 14 14"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13"/><path d="M7 4.5V7l2.54 2.96"/></g></svg>記録</button>
+<button class="nav-item" data-view="materials" onclick="showView('materials')"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 14 14"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M7 13.5a9.26 9.26 0 0 0-5.61-2.95a1 1 0 0 1-.89-1V1.5A1 1 0 0 1 1.64.51A9.3 9.3 0 0 1 7 3.43zm0 0a9.26 9.26 0 0 1 5.61-2.95a1 1 0 0 0 .89-1V1.5a1 1 0 0 0-1.14-.99A9.3 9.3 0 0 0 7 3.43z"/></svg>教材</button>
+<button class="nav-item" data-view="history" onclick="showView('history')"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 14 14"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="m1.24 6.54l11.5-5.23M10.59.5l2.15.81l-.8 2.15m1.31 10.04h-2.5v-7a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 .5.5zm-5 0h-2.5V8a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 .5.5zm-5 0H.75v-4a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 .5.5z"/></svg>振り返り</button>
+<button class="nav-item" data-view="future" onclick="showView('future')"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 14 14"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6.033 7.92L.852 13.102M7 9.006l-.16.16a2 2 0 0 0-.005 2.815l.332.336m1.188-9.809l3.09 3.09L8.45 9.535a.5.5 0 0 1-.751.051L4.367 6.254a.5.5 0 0 1 .05-.752z"/><path d="M7.936 2.09a.7.7 0 0 1-.17-.263a.54.54 0 0 1-.027-.282a.4.4 0 0 1 .11-.231q.092-.092.232-.111l4.357-.406a.56.56 0 0 1 .263.04a.73.73 0 0 1 .403.403a.56.56 0 0 1 .04.263l-.394 4.37a.4.4 0 0 1-.11.23a.4.4 0 0 1-.232.111a.54.54 0 0 1-.274-.025a.7.7 0 0 1-.259-.16zm2.088 8.488l.451.45m2.35-.45l-.452.45m-2.349 2.074l.451-.451m2.35.451l-.452-.451"/></g></svg>未来の自分</button>
 </div></nav>
 
 <div class="onboard" id="onboarding"><div class="onboard-inner">
 <div class="brand">FUTURE <span>ME.</span></div><div class="steps" id="onboardSteps"><i class="done"></i><i></i><i></i><i></i><i></i></div>
 <div id="onboardForm">
-<img class="peep onboard-peep" id="onboardPeep" src="peeps/peep-stand.svg" alt="Open Peepsのイラスト"><div class="eyebrow" id="onboardEyebrow">FIRST, YOUR NAME</div><h1 id="onboardTitle">未来の自分に、<br>名前をつけよう。</h1><div id="onboardBody"></div><div class="actions" style="margin-top:20px"><button class="secondary" id="onboardBack" onclick="onboardMove(-1)" style="display:none">戻る</button><button class="primary" id="onboardNext" onclick="onboardMove(1)" style="flex:2">次へ</button></div></div>
+<img class="illus onboard-illus" id="onboardIllus" src="illustrations/book-lover.svg" alt="学習のイラスト（Storyset）"><div class="eyebrow" id="onboardEyebrow">FIRST, YOUR NAME</div><h1 id="onboardTitle">未来の自分に、<br>名前をつけよう。</h1><div id="onboardBody"></div><div class="actions" style="margin-top:20px"><button class="secondary" id="onboardBack" onclick="onboardMove(-1)" style="display:none">戻る</button><button class="primary" id="onboardNext" onclick="onboardMove(1)" style="flex:2">次へ</button></div></div>
 <div class="setup-screen" id="setupScreen"><div class="eyebrow">JUST A MOMENT</div><h1>あなたの未来を、<br>準備しています。</h1><div class="setup-message" id="setupMessage">ルーズリーフをそろえ中...</div>
-<img class="peep peep-bob setup-art" src="peeps/peep-sit.svg" alt="座って考えるOpen Peepsのイラスト"><p class="small muted">最初の記録は、ここから。</p></div>
+<img class="illus setup-art" src="illustrations/studying.svg" alt="机で勉強する人のイラスト（Storyset）"><p class="small muted">最初の記録は、ここから。</p></div>
 </div></div>
 
 <dialog id="manualDialog"><div class="subrow"><h2>学習時間を手入力</h2><button class="icon-btn" onclick="$('manualDialog').close()">×</button></div>
@@ -201,7 +250,7 @@ function setAccent(c){document.documentElement.style.setProperty('--accent',c);d
 function selectGoal(btn){document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');selectedGoal=btn.dataset.goal}
 function saveProfile(){profile=profile||{};profile.name=$('profileName').value.trim();profile.school=$('profileSchool').value.trim();profile.current=Number($('profileCurrent').value);profile.ideal=$('profileIdeal').value;profile.goal=selectedGoal;profile.notify=$('notifyToggle').checked;persist();render();alert('設定を保存しました')}
 function initProfileForm(){if(!profile)return;$('profileName').value=profile.name||'';$('profileSchool').value=profile.school||'';$('profileCurrent').value=String(profile.current||10);$('profileIdeal').value=profile.ideal||'steady';$('notifyToggle').checked=!!profile.notify;selectedGoal=profile.goal||'exam';document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x.dataset.goal===selectedGoal))}
-const onboardPeeps=['peeps/peep-stand.svg','peeps/peep-point.svg','peeps/peep-confident.svg','peeps/peep-sit.svg'];
+const onboardIllus=['illustrations/book-lover.svg','illustrations/exams.svg','illustrations/thesis.svg','illustrations/studying.svg'];
 const onboardPages=[
 {eyebrow:'FIRST, YOUR NAME',title:'未来の自分に、<br>名前をつけよう。',render:()=>`<div class="field"><label>名前（ニックネームでもOK）</label><input id="obName" placeholder="例：Gabriel"></div>`},
 {eyebrow:'YOUR PURPOSE',title:'このアプリで、<br>何を変えたい？',render:()=>`<div class="choice-grid">${[['habit','🌱 学習習慣をつけたい'],['exam','🎓 志望校に合格したい'],['time','⏰ 勉強時間を増やしたい'],['balance','⚖️ 部活・趣味と両立したい']].map(([v,t])=>`<button class="choice ${selectedGoal===v?'selected':''}" data-goal="${v}" onclick="selectGoal(this)">${t}</button>`).join('')}</div>`},
@@ -209,7 +258,7 @@ const onboardPages=[
 {eyebrow:'YOUR STARTING POINT',title:'今の勉強時間は、<br>どのくらい？',render:()=>`<div class="field"><label>体感で選んでください（週あたり）</label><select id="obCurrent"><option value="5">🕐 週5時間くらい</option><option value="10" selected>🕐 週10時間くらい</option><option value="15">🕐 週15時間くらい</option><option value="20">🕐 週20時間くらい</option><option value="30">🕐 週30時間くらい</option><option value="40">🔥 週40時間以上</option></select></div><div class="field"><label>理想の勉強ライフスタイル</label><select id="obIdeal"><option value="steady">🌱 毎日コツコツ</option><option value="weekday">💼 平日に集中</option><option value="weekend">🌤️ 週末に集中</option><option value="morning">🌅 朝型にしたい</option><option value="night">🌙 夜に集中したい</option><option value="flex">🤸 予定と柔軟に両立</option></select></div><label class="small"><input type="checkbox" id="obNotify"> 勉強リマインダーを受け取る</label>`}
 ];
 let onboardIndex=0;
-function renderOnboard(){const p=onboardPages[onboardIndex];$('onboardPeep').src=onboardPeeps[onboardIndex];['onboardBody','onboardTitle'].forEach(id=>{const el=$(id);el.classList.remove('page-in');void el.offsetWidth;el.classList.add('page-in')});$('onboardEyebrow').textContent=p.eyebrow;$('onboardTitle').innerHTML=p.title;$('onboardBody').innerHTML=p.render();$('onboardBack').style.display=onboardIndex?'block':'none';$('onboardNext').textContent=onboardIndex===3?'設定する':'次へ';$('onboardSteps').innerHTML=onboardPages.map((_,i)=>`<i class="${i<=onboardIndex?'done':''}"></i>`).join('')}
+function renderOnboard(){const p=onboardPages[onboardIndex];$('onboardIllus').src=onboardIllus[onboardIndex];['onboardBody','onboardTitle'].forEach(id=>{const el=$(id);el.classList.remove('page-in');void el.offsetWidth;el.classList.add('page-in')});$('onboardEyebrow').textContent=p.eyebrow;$('onboardTitle').innerHTML=p.title;$('onboardBody').innerHTML=p.render();$('onboardBack').style.display=onboardIndex?'block':'none';$('onboardNext').textContent=onboardIndex===3?'設定する':'次へ';$('onboardSteps').innerHTML=onboardPages.map((_,i)=>`<i class="${i<=onboardIndex?'done':''}"></i>`).join('')}
 function onboardMove(dir){if(dir<0){onboardIndex--;renderOnboard();return}
  if(onboardIndex===0){const n=$('obName').value.trim();if(!n)return alert('名前を入力してください');profile={name:n};}
  if(onboardIndex===1){profile.goal=selectedGoal}
@@ -218,16 +267,27 @@ function onboardMove(dir){if(dir<0){onboardIndex--;renderOnboard();return}
  onboardIndex++;renderOnboard()}
 function maybeOnboard(){if(!localStorage.getItem('fm_onboarded')){$('onboarding').classList.add('show');renderOnboard()}else initProfileForm()}
 function addMaterial(){const name=$('mName').value.trim();if(!name)return alert('教材名を入力してください');materials.push({id:crypto.randomUUID(),name,subject:$('mSubject').value,jan:$('mJan').value.trim(),tags:$('mTags').value.split(',').map(x=>x.trim()).filter(Boolean)});persist();$('mName').value='';$('mJan').value='';$('mTags').value='';render()}
+const subjectColors={'数学':'#315c9b','英語':'#27745c','国語':'#a65b36','物理':'#5b5bd6','化学':'#0e7490','生物':'#4d7c0f','地理・歴史':'#92400e','情報':'#111827','その他':'#6d28d9'};
+function bookHeight(m){let h=0;for(const c of m.name)h=(h*31+c.charCodeAt(0))%997;return 128+(h%30)}
+function renderBookshelf(){const shelf=$('bookshelf');if(!materials.length){shelf.innerHTML='<div class="shelf-empty"><img class="illus" src="illustrations/book-lover.svg" alt="本を読む人のイラスト（Storyset）"><p class="small muted">まだ本棚は空です。下のフォームから教材を追加してね。</p></div>';return}
+const free=`<button class="book free" style="height:138px" onclick="selectMaterial('')"><span class="spine-title">教材なしで記録</span><span class="spine-subject">自由</span></button>`;
+shelf.innerHTML='<div class="shelf-row">'+free+materials.map(m=>`<button class="book ${$('timerMaterial').value===m.id?'selected':''}" style="height:${bookHeight(m)}px;background:linear-gradient(180deg,${subjectColors[m.subject]||'#444'},${subjectColors[m.subject]||'#444'}dd)" onclick="selectMaterial('${m.id}')" title="${esc(m.name)}"><span class="spine-title">${esc(m.name)}</span><span class="spine-subject">${esc(m.subject)}</span></button>`).join('')+'</div>'}
+function selectMaterial(id){const m=materials.find(x=>x.id===id);$('timerMaterial').value=id;if(m)$('timerSubject').value=m.subject;syncSelectedMaterial();renderBookshelf();showView('timer')}
+function syncSelectedMaterial(){const m=materials.find(x=>x.id===$('timerMaterial').value);$('selectedMaterialName').textContent=m?`${m.name}（${m.subject}）`:'教材なし'}
 function deleteMaterial(id){if(confirm('この教材を削除しますか？')){materials=materials.filter(m=>m.id!==id);persist();render()}}
 function openManual(){$('manualDate').value=dayKey(new Date());fillMaterialSelect($('manualMaterial'));$('manualDialog').showModal()}
-function fillMaterialSelect(el){el.innerHTML='<option value="">🚫 教材を選択しない</option>'+materials.map(m=>`<option value="${m.id}">📚 ${esc(m.name)}</option>`).join('')}
+function fillMaterialSelect(el){const cur=el.value;el.innerHTML='<option value="">🚫 教材を選択しない</option>'+materials.map(m=>`<option value="${m.id}">📚 ${esc(m.name)}</option>`).join('');if([...el.options].some(o=>o.value===cur))el.value=cur}
 function saveManual(){const minutes=Number($('manualMinutes').value);if(!minutes||minutes<1)return alert('学習時間を入力してください');const mat=materials.find(m=>m.id===$('manualMaterial').value);sessions.unshift({id:crypto.randomUUID(),date:new Date(($('manualDate').value||dayKey(new Date()))+'T12:00:00').toISOString(),minutes,subject:$('manualSubject').value,materialId:mat?.id||'',material:mat?.name||'',memo:$('manualMemo').value,mode:'manual'});persist();$('manualDialog').close();$('manualMinutes').value='';$('manualMemo').value='';render()}
-function setMode(mode){if(timerRunning){alert('モード変更前にタイマーを停止してください');return}timerMode=mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));resetTimer()}
+let timerView=localStorage.getItem('fm_timer_view')||'hourglass';
+function setTimerView(v){timerView=v;localStorage.setItem('fm_timer_view',v);applyTimerView()}
+function applyTimerView(){const hg=timerView==='hourglass'&&timerMode!=='stopwatch';$('hourglassScene').style.display=hg?'grid':'none';$('timerRing').style.display=hg?'none':'grid';$('viewHourglassBtn').classList.toggle('active',timerView==='hourglass');$('viewRingBtn').classList.toggle('active',timerView==='ring')}
+function flipHourglass(){const h=$('hourglass');h.classList.toggle('flip');setTimeout(()=>h.classList.toggle('flip'),850)}
+function setMode(mode){if(timerRunning){alert('モード変更前にタイマーを停止してください');return}timerMode=mode;applyTimerView();flipHourglass();document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));resetTimer()}
 function resetTimer(){clearInterval(timerInterval);timerRunning=false;elapsed=0;pomoBreak=false;remaining=timerMode==='stopwatch'?0:Number($('focusMinutes').value||25)*60;updateTimerUI();$('startPause').textContent='スタート';$('timerState').textContent='READY';}
-function toggleTimer(){if(timerRunning){pauseTimer();return}if(!sessionStart)sessionStart=Date.now()-elapsed*1000;timerRunning=true;$('timerState').textContent='FOCUSING';$('startPause').textContent='一時停止';timerInterval=setInterval(tick,1000)}
-function pauseTimer(){clearInterval(timerInterval);timerRunning=false;$('timerState').textContent='PAUSED';$('startPause').textContent='再開';}
-function tick(){if(timerMode==='stopwatch'){elapsed++;}else{remaining--;elapsed++;if(remaining<=0){if(timerMode==='pomodoro'&&!pomoBreak){pomoBreak=true;remaining=Number($('breakMinutes').value||5)*60;$('timerState').textContent='BREAK';$('timerCaption').textContent='BREAK TIME';}else{pauseTimer();finishSession();return}}}updateTimerUI()}
-function updateTimerUI(){let seconds=timerMode==='stopwatch'?elapsed:remaining;const mm=String(Math.floor(seconds/60)).padStart(2,'0'),ss=String(seconds%60).padStart(2,'0');$('timeReadout').textContent=mm+':'+ss;$('modeLabel').textContent=timerMode==='stopwatch'?'STOPWATCH':timerMode==='pomodoro'?'POMODORO':'FOCUS TIMER';$('timerCaption').textContent=pomoBreak?'BREAK':timerMode==='pomodoro'?'FOCUS':'FOCUS';let pct=timerMode==='stopwatch'?(elapsed%3600)/3600*100:(1-remaining/(Number($('focusMinutes').value||25)*60))*100;$('timerRing').style.setProperty('--progress',Math.max(0,Math.min(100,pct))+'%')}
+function toggleTimer(){if(timerRunning){pauseTimer();return}$('hourglass').classList.add('running');if(!sessionStart)sessionStart=Date.now()-elapsed*1000;timerRunning=true;$('timerState').textContent='FOCUSING';$('startPause').textContent='一時停止';timerInterval=setInterval(tick,1000)}
+function pauseTimer(){clearInterval(timerInterval);timerRunning=false;$('hourglass').classList.remove('running');$('timerState').textContent='PAUSED';$('startPause').textContent='再開';}
+function tick(){if(timerMode==='stopwatch'){elapsed++;}else{remaining--;elapsed++;if(remaining<=0){if(timerMode==='pomodoro'&&!pomoBreak){pomoBreak=true;flipHourglass();remaining=Number($('breakMinutes').value||5)*60;$('timerState').textContent='BREAK';$('timerCaption').textContent='BREAK TIME';}else{pauseTimer();finishSession();return}}}updateTimerUI()}
+function updateTimerUI(){let seconds=timerMode==='stopwatch'?elapsed:remaining;const mm=String(Math.floor(seconds/60)).padStart(2,'0'),ss=String(seconds%60).padStart(2,'0');$('timeReadout').textContent=mm+':'+ss;$('modeLabel').textContent=timerMode==='stopwatch'?'STOPWATCH':timerMode==='pomodoro'?'POMODORO':'FOCUS TIMER';$('timerCaption').textContent=pomoBreak?'BREAK':timerMode==='pomodoro'?'FOCUS':'FOCUS';let pct=timerMode==='stopwatch'?(elapsed%3600)/3600*100:(1-remaining/(Number($('focusMinutes').value||25)*60))*100;$('timerRing').style.setProperty('--progress',Math.max(0,Math.min(100,pct))+'%');$('timeReadoutHg').textContent=mm+':'+ss;$('modeLabelHg').textContent=$('modeLabel').textContent;$('timerCaptionHg').textContent=$('timerCaption').textContent;const totalSec=(pomoBreak?Number($('breakMinutes').value||5):Number($('focusMinutes').value||25))*60;const frac=timerMode==='stopwatch'?1:Math.max(0,Math.min(1,remaining/totalSec));const hg=$('hourglass');hg.style.setProperty('--sand-top',(frac*100)+'%');hg.style.setProperty('--sand-bottom',((1-frac)*88)+'%')}
 function finishSession(){const mins=Math.max(1,Math.round(elapsed/60));if(confirm(`${mins}分の学習を記録しますか？`))saveTimedSession(mins);resetTimer()}
 function saveTimedSession(mins){const mat=materials.find(m=>m.id===$('timerMaterial').value);sessions.unshift({id:crypto.randomUUID(),date:new Date().toISOString(),minutes:mins,subject:$('timerSubject').value,materialId:mat?.id||'',material:mat?.name||'',memo:'',mode:timerMode});persist();render()}
 function chooseSound(s){selectedSound=s;document.querySelectorAll('.sound').forEach(b=>b.classList.toggle('active',b.dataset.sound===s));$('soundInfo').textContent=s==='none'?'サウンドOFF。':`${({rain:'雨音',cafe:'カフェ環境音',forest:'森の環境音',noise:'ノイズ',lofi:'Lofi'})[s]}を選択中。実際の音源再生は、利用許諾済み音源の接続後に有効になります。`}
@@ -245,12 +305,13 @@ function render(){const now=new Date(),week=weekData(0),today=sessions.filter(s=
 const by={};today.forEach(s=>by[s.subject]=(by[s.subject]||0)+s.minutes);$('todaySubjects').innerHTML=Object.entries(by).map(([n,v])=>`<div class="item"><span class="small">${esc(n)}</span><b>${fmtMin(v)}</b></div>`).join('')||'<div class="empty">今日の学習記録はまだありません。</div>';
 $('recentSessions').innerHTML=sessions.slice(0,5).map(s=>`<div class="item"><div><div class="item-title">${esc(s.subject)} ${s.material?'· '+esc(s.material):''}</div><div class="pill">${new Date(s.date).toLocaleDateString('ja-JP')} · ${s.mode==='manual'?'手入力':s.mode==='pomodoro'?'ポモドーロ':s.mode==='stopwatch'?'ストップウォッチ':'タイマー'}</div></div><div class="amount">${fmtMin(s.minutes)}</div></div>`).join('')||'<div class="empty">まだ記録がありません。</div>';
 $('materialCount').textContent=materials.length+'冊';$('materialList').innerHTML=materials.map(m=>`<div class="item"><div><div class="item-title">${esc(m.name)}</div><div class="pill">${esc(m.subject)} ${m.jan?'· JAN '+esc(m.jan):''}</div><div class="pill">${m.tags.map(t=>'#'+esc(t)).join(' ')}</div></div><button class="secondary" onclick="deleteMaterial('${m.id}')">削除</button></div>`).join('')||'<div class="empty">教材を追加してください。</div>';
-fillMaterialSelect($('timerMaterial'));renderHistory();renderFuture();$('examList').innerHTML=exams.map(e=>`<div class="item"><div><div class="item-title">${esc(e.name)}</div><div class="pill">${esc(e.date)}</div></div><b>${e.score}</b></div>`).join('')}
+fillMaterialSelect($('timerMaterial'));syncSelectedMaterial();renderBookshelf();renderHistory();renderFuture();$('examList').innerHTML=exams.map(e=>`<div class="item"><div><div class="item-title">${esc(e.name)}</div><div class="pill">${esc(e.date)}</div></div><b>${e.score}</b></div>`).join('')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('timerMaterial').addEventListener('change',()=>{syncSelectedMaterial();renderBookshelf()});
 $('janPhoto').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(!('BarcodeDetector'in window))throw Error();const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});const bitmap=await createImageBitmap(f),codes=await detector.detect(bitmap);if(!codes.length)throw Error();$('mJan').value=codes[0].rawValue;$('janStatus').textContent='JANコードを読み取りました。商品名は確認して入力してください。'}catch(err){$('janStatus').textContent='画像からのバーコード読取に対応していないか、認識できませんでした。JANコードを手入力してください。'}e.target.value=''});
 $('examImage').addEventListener('change',e=>{$('examImageStatus').textContent=e.target.files[0]?'画像を選択しました。OCRによる成績自動入力は未実装のため、数値を手入力してください。':'成績表の画像OCRは今後の実装項目です。'});
 const accent=localStorage.getItem('fm_accent');if(accent){$('accentSelect').value=accent;setAccent(accent)}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-maybeOnboard();render();
+applyTimerView();maybeOnboard();render();
 </script>
 </body></html>
